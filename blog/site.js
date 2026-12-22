@@ -1,17 +1,18 @@
+'use strict';
 const AlbumFunction = function(){
     let Album_Name = document.querySelector('.album-name').textContent;
     switch(Album_Name){
         case "Marriage":
             Preloader();
-            window.location.href = "album/index.html#Marriage";
+            window.location.href = "https://basinfobusiness.github.io/bizarre_notes/album/index.html#Marriage";
             break;
         case "Enticement":
             Preloader();
-            window.location.href = "album/index.html#Enticement";
+            window.location.href = "https://basinfobusiness.github.io/bizarre_notes/album/index.html#Enticement";
             break
         case "Bizarre":
             Preloader();
-            window.location.href = "album/index.html#Bizarre";
+            window.location.href = "https://basinfobusiness.github.io/bizarre_notes/album/index.html#Bizarre";
             break;
         default:
             console.log(Album_Name);
@@ -21,7 +22,7 @@ const AlbumFunction = function(){
 
 const Cheatsheet = function(){
     Preloader();
-    window.location.href = "cheatsheet/index.html";
+    window.location.href = "https://basinfobusiness.github.io/bizarre_notes/cheatsheet/index.html";
 }
 
 function Preloader(){
