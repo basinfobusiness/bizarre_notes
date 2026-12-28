@@ -93,6 +93,16 @@
       .bd-mode-toggle .dropdown-menu .active .bi {
         display: block !important;
       }
+
+      .page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(var(--bs-body-bg-rgb), .88);
+      }
     </style>
   </head>
   <body>
@@ -111,6 +121,11 @@
         <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path>
       </symbol>
     </svg>
+
+    <div id="page-loader" class="page-loader d-none" role="status" aria-live="polite" aria-hidden="true">
+      <span class="spinner-border text-primary" aria-hidden="true"></span>
+      <span class="visually-hidden">Loading page</span>
+    </div>
 
     <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
       <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
@@ -371,5 +386,48 @@
     </main>
 
     <script src="../assets/dist/js/bootstrap.bundle.min.js" class="astro-vvvwv3sm"></script>
+    <script>
+      (() => {
+        const loader = document.getElementById("page-loader");
+
+        document.addEventListener("click", (event) => {
+          if (!(event.target instanceof Element)) return;
+
+          const link = event.target.closest("a[href]");
+          if (
+            !link ||
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            link.hasAttribute("download") ||
+            (link.target && link.target.toLowerCase() !== "_self")
+          ) {
+            return;
+          }
+
+          const destination = new URL(link.href, window.location.href);
+          if (
+            destination.origin !== window.location.origin ||
+            (destination.pathname === window.location.pathname &&
+              destination.search === window.location.search)
+          ) {
+            return;
+          }
+
+          loader.classList.remove("d-none");
+          loader.setAttribute("aria-hidden", "false");
+          document.body.setAttribute("aria-busy", "true");
+        });
+
+        window.addEventListener("pageshow", () => {
+          loader.classList.add("d-none");
+          loader.setAttribute("aria-hidden", "true");
+          document.body.removeAttribute("aria-busy");
+        });
+      })();
+    </script>
   </body>
 </html>
