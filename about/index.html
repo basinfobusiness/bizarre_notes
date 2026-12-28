@@ -214,23 +214,20 @@
         <div class="row align-items-md-stretch">
           <div class="col-md-6">
             <div class="h-100 p-5 text-bg-dark rounded-3">
-              <h2>Change the background</h2>
+              <h2>Our Mission</h2>
               <p>
-                Swap the background-color utility and add a `.text-*` color utility to mix up the jumbotron look. Then,
-                mix and match with additional component themes and more.
+                Our mission is to provide insightful and thought-provoking content that challenges conventional wisdom and encourages critical thinking. We believe that knowledge is power, and we strive to empower our readers with the information they need to make informed decisions and navigate the complexities of the modern world.
               </p>
-              <a class="btn btn-outline-light" href="../shop/index.html" role="button">Shop Bizarre Notes</a>
+              <button class="btn btn-outline-light" type="button" data-bs-toggle="modal" data-bs-target="#missionModal">Read Our Mission</button>
             </div>
           </div>
           <div class="col-md-6">
             <div class="h-100 p-5 bg-body-tertiary border rounded-3">
-              <h2>Add borders</h2>
+              <h2>Our Values</h2>
               <p>
-                Or, keep it light and add a border for some added definition to the boundaries of your content. Be sure
-                to look under the hood at the source HTML here as we've adjusted the alignment and sizing of both
-                column's content for equal-height.
+                We are committed to providing high-quality content that is accurate, well-researched, and presented in an engaging manner. Our team of writers and editors are dedicated to maintaining the highest standards of journalism and scholarship.
               </p>
-              <button class="btn btn-outline-secondary" type="button">Welcome to Bizarre Notes</button>
+              <a class="btn btn-outline-secondary" href="../values/index.html" role="button">Learn More About Our Values</a>
             </div>
           </div>
         </div>
@@ -239,6 +236,36 @@
         </footer>
       </div>
     </main>
+
+    <div class="modal fade" id="missionModal" tabindex="-1" aria-labelledby="missionModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="missionModalLabel">Our Mission</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <h3 class="h6">Reading scripture with care</h3>
+            <p>
+              Why do we struggle to stay with holy scripture? We bring our assumptions,
+              traditions, and desires to what we read. At times, we interpret passages
+              apart from their historical and literary context, or set aside the spiritual
+              understanding that gives them meaning. Interpretation is part of reading,
+              but ignoring context can lead us to make scripture say whatever we wish.
+            </p>
+            <p>
+              Our mission is to help the wider public stay focused on truth: to read
+              carefully, consider context, and approach scripture with humility. Nothing
+              comes close to the Creator. We have free will; let us use ours wisely.
+            </p>
+            <p class="mb-0">Amen.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script src="../assets/dist/js/bootstrap.bundle.min.js" class="astro-vvvwv3sm"></script>
   </body>
