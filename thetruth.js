@@ -19,4 +19,4 @@ const getRandomMessage = function() {
     document.getElementById("main-content").innerHTML = message[randomIndex];   
 }
 
-setInterval(getRandomMessage, 30000);
+setInterval(getRandomMessage, 50000);
